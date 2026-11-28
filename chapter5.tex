@@ -2,130 +2,24 @@
 \chapter{Discussion}
 \label{ch:discussion}\label{sec:disc-qualitative}\label{sec:results-qualitative}
 
-This chapter analyzes the errors of the transfer to unseen collections, relates the results of Chapter~\ref{ch:results} across the \glspl{rq}, and states the limitations of this thesis.
-
-\section{Line Size and Spacing in Transfer}
-\label{sec:disc-transfer-errors}\label{sec:results-transfer-diagnostics}
-
-Without fine-tuning, the transfer of Mask R-CNN depends on the size of the lines, as could be seen from table 5.1. At the model input, the median height of a line polygon ranges from 12.5 pixels on Pinkas to 39.4 pixels on GRPOLY-DB, and the larger the lines are, the more of them Mask R-CNN splits into parts. On Pinkas, it predicts 1.26 lines per \gls{gt} line, while on GRPOLY-DB, it predicts 5.76 lines per \gls{gt} line and reaches 0.07\%. Over the seven collections, the Spearman correlation between the line height and the \gls{fm} of Mask R-CNN without fine-tuning is $-0.82$.
-
-\begin{table}[htbp]
-    \centering
-    \caption[Line geometry and transfer without fine-tuning]{Line geometry of the test pages and transfer of the CATMuS-pretrained models without fine-tuning, sorted by line height. Line height: median height of a \gls{gt} line polygon at the model input. Word gap: median width of the widest gap between words of a line, in line heights (40 sampled pages for the larger collections). Lines per GT line: predicted lines of Mask R-CNN per \gls{gt} line.}
-    \label{tab:rq3-zeroshot-scale}
-    \small
-    \begin{tabular}{@{}lccccc@{}}
-        \toprule
-        & Line height & Word gap & Lines per & \multicolumn{2}{c}{\gls{fm} without fine-tuning} \\
-        \cmidrule(l){5-6}
-        Collection & (pixels) & (line heights) & GT line & Mask R-CNN & Center-line \\
-        \midrule
-        Pinkas & 12.5 & 0.62 & 1.26 & 78.63 & 84.22 \\
-        Phil.\ gr.\ 130 & 18.0 & 1.80 & 1.38 & 56.75 & 96.53 \\
-        RASM2018/2019 & 24.0 & 0.20 & 1.48 & 64.74 & 91.36 \\
-        RASAM & 29.6 & 0.22 & 1.63 & 70.56 & 93.61 \\
-        NorHand v3 & 30.9 & 0.62 & 2.94 & 35.11 & 92.23 \\
-        ONB Cod.\ Syr.\ 1 & 36.9 & 0.28 & 2.40 & 37.76 & 94.17 \\
-        GRPOLY-DB & 39.4 & 0.65 & 5.76 & 0.07 & 99.37 \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-Figure~\ref{fig:rq3-zeroshot-grpoly} shows that the splits occur at the gaps between words. Mask R-CNN divides several long lines into parts. On a GRPOLY-DB page with 5.50 predicted lines per \gls{gt} line, it segments single words instead of lines and reaches 0\%. As described in Section~\ref{sec:rq3-center-line}, the center-line model rescales every page so that its lines have the thickness \(T_0\) before decoding and returns every line of both pages as one polygon. It reaches more than 84\% on every collection, including the Hebrew, Arabic, Greek, and Syriac scripts that do not occur in CATMuS.
-
-\begin{figure}[htbp]
-    \centering
-    \begin{subfigure}[t]{0.32\linewidth}\centering\includegraphics[width=\linewidth]{graphics/q2_zs_rasm_3366_0255_gt.png}\caption{\Gls{gt}.}\end{subfigure}\hfill
-    \begin{subfigure}[t]{0.32\linewidth}\centering\includegraphics[width=\linewidth]{graphics/q2_zs_rasm_3366_0255_maskrcnn.png}\caption{Mask R-CNN, \gls{fm} 56.00\%.}\end{subfigure}\hfill
-    \begin{subfigure}[t]{0.32\linewidth}\centering\includegraphics[width=\linewidth]{graphics/q2_zs_rasm_3366_0255_centerline.png}\caption{Center-line model, \gls{fm} 100\%.}\end{subfigure}\\[4pt]
-    \begin{subfigure}[t]{0.32\linewidth}\centering\includegraphics[width=\linewidth]{graphics/q2_zs_grpoly_0024_gt.png}\caption{\Gls{gt}.}\end{subfigure}\hfill
-    \begin{subfigure}[t]{0.32\linewidth}\centering\includegraphics[width=\linewidth]{graphics/q2_zs_grpoly_0024_maskrcnn.png}\caption{Mask R-CNN, \gls{fm} 0\%.}\end{subfigure}\hfill
-    \begin{subfigure}[t]{0.32\linewidth}\centering\includegraphics[width=\linewidth]{graphics/q2_zs_grpoly_0024_centerline.png}\caption{Center-line model, \gls{fm} 100\%.}\end{subfigure}
-    \caption{Line polygons of the CATMuS-pretrained models without fine-tuning on regions of RASM2018/2019 test page Or~3366\_0255 (a--c) and GRPOLY-DB test page 0024 (d--f). Page \gls{fm} in the subcaptions. Ink is colored by the polygon that contains it. Black ink lies in two polygons, and uncolored ink in no polygon. Generated from RASM2018/2019~\cite{KeinanSchoonbaert2019RASM} and GRPOLY-DB~\cite{Gatos2015GRPOLY}.}
-    \label{fig:rq3-zeroshot-grpoly}\label{fig:rq3-zeroshot-example}
-\end{figure}
-
-After fine-tuning on the target collection, the remaining errors are mainly merges of neighboring lines on dense pages. Table~\ref{tab:rq3-line-density} relates the transfer to the line density of the test pages. Phil.\ gr.\ 130 and Pinkas are the densest collections. The line density limits Mask R-CNN, whose lowest transfer occurs on Phil.\ gr.\ 130. The center-line model is insensitive to the density and reaches 94.52\% on Phil.\ gr.\ 130. Its lowest target collection, Pinkas, has the same ratio of pitch to line height as RASAM, 0.69, but reaches 85.13\% compared with 93.89\%. Its errors on Pinkas come from the layout rather than from the density. As shown in Figure~\ref{fig:rq3-pinkas-margin}, the \gls{gt} annotates the entry numbers in the margin as separate lines, which the center-line model joins to the neighboring text line. On Phil.\ gr.\ 130, the merges of Mask R-CNN are in the mask head. When the \gls{gt} boxes are passed to the mask head of the model trained on ONB Cod.\ Syr.\ 1, the line \gls{fm} on the thirteen Phil.\ gr.\ 130 test pages drops from 53.3\% to 44.2\%, while the \gls{gt} masks exported in the same way reach 100\%.
-
-\begin{figure}[htbp]
-    \centering
-    \begin{subfigure}[t]{0.49\linewidth}\centering\includegraphics[width=\linewidth]{graphics/rq3_pinkas_134_2_gt.png}\caption{\Gls{gt}.}\end{subfigure}\hfill
-    \begin{subfigure}[t]{0.49\linewidth}\centering\includegraphics[width=\linewidth]{graphics/rq3_pinkas_134_2_centerline.png}\caption{Center-line model, page \gls{fm} 81.93\%.}\end{subfigure}
-    \caption{Line polygons on a region of Pinkas test page 134\_2, predicted by the single-collection center-line model trained on ONB Cod.\ Syr.\ 1. The \gls{gt} annotates the entry numbers in the margin as separate lines, which the center-line model joins to the neighboring main-text line. Generated from Pinkas~\cite{Barakat2019Pinkas}.}
-    \label{fig:rq3-pinkas-margin}
-\end{figure}
-
-\begin{table}[htbp]
-    \centering
-    \scriptsize
-    \setlength{\tabcolsep}{4pt}
-    \caption{Line density of the test \gls{gt} and mean single-collection transfer into each collection.}
-    \label{tab:rq3-line-density}
-    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
-        \toprule
-        & Lines & Pitch / & Box covered & \multicolumn{2}{c}{Transfer into (\gls{fm})} \\
-        \cmidrule(l){5-6}
-        Collection & per page & line height & by other lines & Mask R-CNN & Center-line \\
-        \midrule
-        Phil.\ gr.\ 130 & 46 & 0.45 & 93\% & 45.49 & 94.52 \\
-        Pinkas & 44 & 0.69 & 57\% & 77.08 & 85.13 \\
-        RASAM & 26 & 0.69 & 54\% & 85.73 & 93.89 \\
-        NorHand v3 & 19 & 0.79 & 36\% & 67.65 & 90.74 \\
-        ONB Cod.\ Syr.\ 1 & 21 & 0.83 & 32\% & 88.41 & 94.58 \\
-        RASM2018/2019 & 20 & 0.90 & 29\% & 83.65 & 90.94 \\
-        GRPOLY-DB & 15 & 0.99 & 17\% & 45.88 & 99.42 \\
-        \bottomrule
-    \end{tabular*}
-\end{table}
-
-On the training and validation pages of Phil.\ gr.\ 130, Pinkas, and NorHand v3, a \gls{gt} line counts as merged if one predicted instance covers at least 25\% of its ink and of the ink of another line. As could be seen in Table~\ref{tab:rq3-error-types}, the two models differ in the merges, with 33.3\% of the lines merged by Mask R-CNN and 9.5\% by the center-line model. The difference is largest on Phil.\ gr.\ 130 and smallest on NorHand v3, and for both models, merges become more frequent as the distance to the neighboring line decreases. Figure~\ref{fig:rq3-phil-merges} shows such merges on a Phil.\ gr.\ 130 test page for the models trained on ONB Cod.\ Syr.\ 1. Mask R-CNN joins neighboring lines into one polygon and reaches 62.69\% on this page, while the center-line model separates them and reaches 98.85\%.
-
-\begin{figure}[htbp]
-    \centering
-    \begin{subfigure}[t]{0.32\linewidth}\centering\includegraphics[width=\linewidth]{graphics/rq3_phil_0090r_gt.png}\caption{\Gls{gt}.}\end{subfigure}\hfill
-    \begin{subfigure}[t]{0.32\linewidth}\centering\includegraphics[width=\linewidth]{graphics/rq3_phil_0090r_maskrcnn.png}\caption{Mask R-CNN.}\end{subfigure}\hfill
-    \begin{subfigure}[t]{0.32\linewidth}\centering\includegraphics[width=\linewidth]{graphics/rq3_phil_0090r_centerline.png}\caption{Center-line model.}\end{subfigure}
-    \caption{Line polygons on a region of Phil.\ gr.\ 130 test page 0090r, predicted by the single-collection models trained on ONB Cod.\ Syr.\ 1. Ink is colored by the polygon that contains it. Generated from Phil.\ gr.\ 130~\cite{SindlevAndersen2026PhilGrGT}.}
-    \label{fig:rq3-phil-merges}
-\end{figure}
-
-\begin{table}[htbp]
-    \centering
-    \caption{Line-level error types of the single-collection models on the training and validation pages of the dense collections (\% of \gls{gt} lines). M: Mask R-CNN, C: center-line model.}
-    \label{tab:rq3-error-types}
-    \footnotesize
-    \setlength{\tabcolsep}{4pt}
-    \begin{tabular}{@{}lrcccccc@{}}
-        \toprule
-        & & \multicolumn{2}{c}{Merged} & \multicolumn{2}{c}{Split} & \multicolumn{2}{c}{Missed} \\
-        \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
-        Target collection & Lines & M & C & M & C & M & C \\
-        \midrule
-        Pinkas & 908 & 25.0 & 6.8 & 6.4 & 1.4 & 11.7 & 2.5 \\
-        Phil.\ gr.\ 130 & 1,220 & 46.2 & 1.5 & 13.9 & 1.6 & 7.4 & 0.1 \\
-        NorHand v3 & 1,108 & 26.0 & 20.4 & 11.1 & 5.1 & 10.6 & 0.9 \\
-        \midrule
-        All & 3,236 & 33.3 & 9.5 & 10.8 & 2.8 & 9.7 & 1.1 \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-The transfer matrices also show whether the source or the target collection determines the result. In an additive model of the 42 off-diagonal cells of each matrix, the target collection alone explains 83\% of the variance for the center-line model and the source collection 3\%. For Mask R-CNN, the target collection explains 48\%, and 32\% of the variance remain specific to the pair of collections. Part of this pair effect follows from the line size, since the transfer of Mask R-CNN decreases as the line heights of the source and the target collection differ more, with a Spearman correlation of $-0.46$.
+This chapter interprets the results of Chapter~\ref{ch:results} across the three \glspl{rq} and relates them to previous work. Section~\ref{sec:disc-synthesis} combines the findings of the three \glspl{rq} and derives practical rules for a new manuscript collection. Section~\ref{sec:disc-limitations} states the limitations of the study and the parts of the experimental design that restrict the generality of the results.
 
 \FloatBarrier
 
 \section{Synthesis}
 \label{sec:disc-synthesis}
 
-As described in Section~\ref{sec:disc-reconstruction}, the encoder architecture has the smallest effect of the studied factors, because most errors arise after the encoder, in the step that turns a prediction into individual lines. The encoders give similar predictions, and the remaining errors come from coarse masks that extend beyond the ink. The best published system on U-DIADS-TL follows the same principle. Kodym and Hradi\v{s}~\cite{kodym2021page} derive the lines from a predicted line geometry instead of a single mask, and their ParseNet, trained on the PERO layout data, gives the best result of the FEST competition~\cite{Zottin_2025_FEST}. The results of this thesis indicate that, with a few annotated pages, this reconstruction step determines the result more than the capacity of the encoder.
+The encoder architecture has the smallest effect of the studied factors. With pretrained weights, PVTv2-B2 and ViT-Small differ from ConvNeXt-Tiny by a median of only $-0.03$ and $-0.99$ percentage points, while the line reconstruction changes the U-DIADS-TL result of the same Mask R-CNN detections from 15.87\% to 90.94\%. Most errors arise after the encoder because of the line reconstruction, for example because of coarse masks that extend beyond the ink. The best published system on U-DIADS-TL follows the same approach. Kodym and Hradi\v{s}~\cite{kodym2021page} derive the lines from a predicted line geometry instead of a single mask, and their ParseNet, trained on the PERO layout data, gives the best result of the FEST competition~\cite{Zottin_2025_FEST}. The results of the experiments indicate that, with a few annotated pages, this reconstruction step determines the result more than the encoder architecture.
 
-Pretraining on annotated lines makes three training pages sufficient. As described in Section~\ref{sec:disc-pretraining}, the CATMuS-pretrained Mask R-CNN finds most DIVA-HisDB lines without fine-tuning, and one training page mainly raises its line precision. The few pages therefore adapt the model to the annotation convention of the benchmark, for example to exclude interlinear glosses. Features learned from manuscript pages without line annotations do not have this effect, as the cBAD-distilled encoders reach lower results than CATMuS with one page. The model therefore builds on the line annotations of the pretraining rather than on the domain of its images. This agrees with Tian et al.~\cite{tian2020rethinking}, for whom a good pretrained representation matters more than the few-shot learning method, and with De Nardin et al.~\cite{De_Nardin_2023}, who reach layout segmentation on DIVA-HisDB with two annotated pages per manuscript.
+Pretraining on annotated lines reduces the role of the few target pages to adapting the model to the annotation convention of the benchmark. Without fine-tuning, the CATMuS-pretrained Mask R-CNN finds the DIVA-HisDB lines but also the interlinear glosses and comments that the \gls{gt} does not contain (Section~\ref{sec:disc-pretraining}). The few training pages thus specify which of the detected lines belong to the \gls{gt} by excluding interlinear glosses. Accordingly, a single CB55 training page without commentary next to the main text gives 79.66\%, compared with 95.85\% and 95.71\% for pages with commentary. With three pages per manuscript, the CATMuS-pretrained Mask R-CNN reaches 98.67\% on average over three seeds, close to the 99.11\% with all 20 pages, while with ImageNet initialization it needs ten pages to reach 98.35\%. This agrees with Tian et al.~\cite{tian2020rethinking}, who show for few-shot image classification that a good pretrained representation matters more than the few-shot learning method, and with De Nardin et al.~\cite{De_Nardin_2023}, who show that for layout analysis on DIVA-HisDB two annotated pages per manuscript reach results comparable to training on all 60 pages.
 
-The same adaptation to the annotation convention also explains part of the transfer to other collections. Fine-tuning on three pages of one collection adapts a model to the conventions of this collection and can reduce the robustness that it had after pretraining~\cite{wortsman2022wiseft}. As shown in Appendix~\ref{app:rq3-wiseft}, interpolating the fine-tuned weights with the pretrained ones by \gls{wiseft} decreases the transfer of the center-line model, whose pretrained weights transfer best. For Mask R-CNN, the interpolation increases the transfer, but its transfer remains limited by other factors. As described in Section~\ref{sec:disc-transfer-errors}, these factors are the size and the spacing of the lines. Islam et al.~\cite{Textline_maskrcnn} reach the same conclusion with complete training sets. Their Mask R-CNN, trained only on Urdu pages, transfers to other scripts, and its lower scores on Arabic, German, and Medieval Latin pages are caused by the lower interline spacing of these collections. In the few-shot transfer of this thesis, the size and the density of the lines also limit Mask R-CNN more than the script.
+Both models are limited by the structure of the lines in the target collection. Mask R-CNN transfers worst into Phil.\ gr.\ 130~\cite{SindlevAndersen2026PhilGrGT}, the densest collection, and its merges of neighboring lines become more frequent as the distance between the lines decreases. The center-line model transfers worst into NorHand v3 and Pinkas, and its transfer drops when the fine-tuned model misjudges the line thickness of the target collection, as for Pinkas\(\rightarrow\)Phil.\ gr.\ 130. Islam et al.~\cite{Textline_maskrcnn} reach the same conclusion with complete training sets. Their Mask R-CNN, trained only on Urdu pages, transfers to other scripts, and its lower scores on Arabic, German, and Medieval Latin pages are attributed to the lower interline spacing of these collections. The center-line model normalizes the line size and transfers to every collection without fine-tuning, with 93.07\% on average. After fine-tuning on the six other collections (\gls{loco}-3), it reaches 90.39\% over three seeds, and the difference comes mainly from NorHand v3, which contains letters, postcards, and diaries with irregularly placed lines. On such pages, the fine-tuned model misses short lines, e.g. dates, salutations, and signatures. This matches Wortsman et al.~\cite{wortsman2022wiseft}, who report that fine-tuning can reduce the robustness of a pretrained model under distribution shift. Interpolating the fine-tuned weights with the pretrained ones by \gls{wiseft} recovers this loss (93.39\% instead of 90.39\% with \gls{loco}-3, Table~\ref{tab:rq3-wiseft-settings}).
 
-These results suggest three practical rules for a new manuscript collection. First, a model pretrained on annotated lines needs about three annotated pages per manuscript. With CATMuS initialization, Mask R-CNN reaches 98.62\% with three pages, while with ImageNet initialization it reaches 98.35\% only with ten pages, which saves seven annotated pages per manuscript. Second, if no page of the target collection can be annotated, a model that represents lines by their center lines transfers better than a detector. Third, a detector should be trained on source collections with a similar line size as the target collection, and on several of them rather than one.
+These results suggest three practical rules for a new manuscript collection. First, a model pretrained on annotated lines needs one to three annotated pages per manuscript. Second, if no page of the target collection can be annotated, the center-line model transfers better than Mask R-CNN. Third, a detector should be trained on source collections whose line structure is similar to that of the target collection rather than on one.
 
 \section{Limitations}
 \label{sec:disc-limitations}
 
 The cBAD distillation used shorter schedules than recommended because of limited computational resources. Distillation with the recommended schedules requires no additional data, only more computation, and may give a stronger domain-specific encoder. The configuration of the transfer models and the parameters of the ink-ownership decoder were set on the training and validation pages of the seven collections of \gls{rq}~3. No test page took part in this choice, but the target collections did. The results without fine-tuning are therefore not fully independent of the target collections, and a leave-target-out selection would give a stricter estimate. The collections of \gls{rq}~3 differ in script, layout, line density, and degradation. The analyses relate the transfer to the size and the spacing of the lines, but the effect of degradation is not tested separately.
+
+

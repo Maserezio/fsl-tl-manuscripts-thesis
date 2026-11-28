@@ -9,7 +9,7 @@
 
 % Define convenience functions to use the author name and the thesis title in the PDF document properties.
 \newcommand{\authorname}{Artur Ohanian} % The author name without titles.
-\newcommand{\thesistitle}{Few-shot Text Line Segmentation for Historical Manuscripts
+\newcommand{\thesistitle}{Few-shot Text Line Segmentation for Historical Documents
 } % The title of the thesis. The English version should be used, if it exists.
 
 % Create the XMP metadata file for the creation of PDF/A compatible documents.
@@ -34,18 +34,22 @@
 \usepackage{microtype}  % Small-scale typographic enhancements.
 %\usepackage[inline]{enumitem} % User control over the layout of lists (itemize, enumerate, description).
 \usepackage{multirow}   % Allows table elements to span several rows.
-\usepackage{float}      % Provides the [H] float placement option.
 \usepackage{placeins}   % \FloatBarrier keeps floats inside their (sub)section.
+% 11-27 (supervisors): fewer pages with floats only
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.9}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
 \usepackage{booktabs}   % Improves the typesetting of tables.
 \usepackage{longtable}  % Allows tables to span several pages.
 \usepackage{subcaption} % Allows the use of subfigures and enables their referencing.
 \usepackage[ruled,linesnumbered,algochapter]{algorithm2e} % Enables the writing of pseudo code.
 \usepackage[dvipsnames,table]{xcolor} % Allows the definition and use of colors. This package has to be included before tikz.
 \usepackage{nag}        % Issues warnings when best practices in writing LaTeX documents are violated.
-\usepackage{todonotes}  % Provides tooltip-like todo notes.
-\newcommand{\writenote}[1]{\todo[inline,color=orange!15,linecolor=orange!60]{\footnotesize\textbf{To write:} #1}}
-\newcommand{\revnote}[1]{\todo[inline,color=blue!8,linecolor=blue!50]{\footnotesize\textbf{Revise:} #1}}
-\newenvironment{rewrite}{\par\color{red!75!black}}{\par}  % text the author still has to rewrite
+\usepackage{tikz}       % Draws the pipeline diagrams.
 \usetikzlibrary{positioning,calc,fit,backgrounds} % Enables relative node placement in diagrams.
 \usepackage{morewrites} % Increases the number of external files that can be used.
 \usepackage[a-2b,mathxmp]{pdfx}      % Enables PDF/A compliance. Loads the package hyperref and has to be included second to last.
@@ -61,13 +65,12 @@
 \setsecnumdepth{subsection} % Enumerate subsections.
 
 \nonzeroparskip             % Create space between paragraphs (optional).
-\raggedbottom               % Do not stretch paragraph spacing to fill pages ahead of [H] floats.
+\raggedbottom               % Do not stretch paragraph spacing to fill pages.
 \setlength{\parindent}{0pt} % Remove paragraph indentation (optional).
 
 % Acronyms used throughout the thesis.
 \newacronym{ap}{AP}{Average Precision}
 \newacronym{bbox}{BBox}{Bounding Box}
-\newacronym{bce}{BCE}{Binary Cross-Entropy}
 \newacronym{cbad}{cBAD}{Competition on Baseline Detection}
 \newacronym{cer}{CER}{Character Error Rate}
 \newacronym{clip}{CLIP}{Contrastive Language--Image Pre-Training}
@@ -92,7 +95,7 @@
 \newacronym{ra}{RA}{Recognition Accuracy}
 \newacronym{roi}{ROI}{Region of Interest}
 \newacronym{rq}{RQ}{Research Question}
-\newacronym{sota}{SOTA}{State of the Art}
+\newacronym{sota}{SOTA}{State-of-the-Art}
 \newacronym{ssl}{SSL}{Self-Supervised Learning}
 \newacronym{tls}{TLS}{Text Line Segmentation}
 \newacronym{vit}{ViT}{Vision Transformer}
@@ -105,11 +108,11 @@
 % Set persons with 4 arguments:
 %  {title before name}{name}{title after name}{gender}
 %  where both titles are optional (i.e. can be given as empty brackets {}).
-\setauthor{BSc}{\authorname}{Dipl.-Ing.}{male}
+\setauthor{}{\authorname}{BSc}{male}
 \setadvisor{Dipl.-Ing. Dr.techn.}{Florian Kleber}{}{male}
 
 % For bachelor and master theses:
-\setfirstassistant{Univ.Ass. BSc MSc ETH}{Rafael Sterzinger}{}{male}
+\setfirstassistant{Univ.Ass.}{Rafael Sterzinger}{BSc MSc ETH}{male}
 % \setsecondassistant{Pretitle}{Forename Surname}{Posttitle}{male}
 % \setthirdassistant{Pretitle}{Forename Surname}{Posttitle}{male}
 
@@ -122,7 +125,7 @@
 
 % Required data.
 \setregnumber{12239164}
-\setdate{19}{10}{2026} % Set date with 3 arguments: {day}{month}{year}.
+\setdate{03}{12}{2026} % Set date with 3 arguments: {day}{month}{year}.
 \settitle{\thesistitle}{Few-shot Textzeilen Segmentierung für historische Dokumente
 } % Sets English and German version of the title (both can be English or German). If your title contains commas, enclose it with additional curvy brackets (i.e., {{your title}}) or define it as a macro as done with \thesistitle
 % \setsubtitle{Optional Subtitle of the Thesis}{Optionaler Untertitel der Arbeit} % Sets English and German version of the subtitle (both can be English or German).
@@ -143,10 +146,8 @@
 \setcurriculum{Data Science}{Data Science} % Sets the English and German name of the curriculum.
 
 % Optional reviewer data:
-\setfirstreviewerdata{Affiliation, Country}
-\setsecondreviewerdata{Affiliation, Country}
-
-\usepackage{subcaption}
+\setfirstreviewerdata{CV Lab, TU Wien, Austria}
+\setsecondreviewerdata{CV Lab, TU Wien, Austria}
 
 \begin{document}
 
@@ -158,20 +159,22 @@
 \addtitlepage{english} % English title page.
 \addstatementpage{english}  % Select 'english' for the English statement text.
 
-% \begin{danksagung*}
-% \todo{Ihr Text hier}
-% \end{danksagung*}
 
+% Acknowledgements text commented out for now, page kept (author, 11-27)
 \begin{acknowledgements*}
-    \todo{Enter your text here.}
+%     I would like to thank my supervisors for their guidance and patience throughout this thesis. Their valuable ideas and feedback helped me to explore this topic from different angles and to broaden and deepen the work.
+% 
+%     I am also deeply grateful to my family for their support throughout my life, to my friends for the great times we shared, and to my cat Martha for always being by my side.
+% 
+%     In these hard times, my heart goes out to the people of Ukraine, where I grew up. I dedicate this work to them and to everyone from Eastern Europe to Armenia, where I was born, who longs for freedom. Everything comes to an end, and so will this horrible war.
 \end{acknowledgements*}
 
 \begin{kurzfassung}
-    Text Line Segmentation ist ein Vorverarbeitungsschritt der historischen Dokumentanalyse vor der Texterkennung, und ihre Qualität beeinflusst die Erkennungsleistung direkt. Bei handschriftlichen historischen Manuskripten erschweren fehlende annotierte Daten und variierende Schriftstile diese Aufgabe. Diese Arbeit untersucht, welcher Faktor die Qualität der Text Line Segmentation bestimmt, wenn nur wenige annotierte Seiten verfügbar sind: die Encoder-Architektur, ihre Initialisierung oder die Line Reconstruction, die Predictions in einzelne Zeilen überführt. Im Einzelnen vergleicht sie Convolutional und transformerbasierte Encoder mit verschiedenen Initialisierungen auf U-DIADS-TL und DIVA-HisDB. Der Vergleich umfasst zwei Paradigmen, Semantic Segmentation mit regelbasierter Zeilenextraktion und Line Detection mit Segmentierung innerhalb jeder erkannten Line Box. Zusätzlich untersucht sie, wie viele annotierte Seiten nötig sind, um den State of the Art zu erreichen, und evaluiert den Transfer auf unbekannte Manuskriptsammlungen. Die Ergebnisse zeigen, dass die Initialisierung wichtiger ist als die Architektur. Sie verändert die mittlere Line F-Measure um bis zu 22,3 Prozentpunkte, die Encoder-Familie um höchstens 6,2 Punkte. Supervised Pretraining auf großen annotierten Manuskriptsammlungen hat den stärksten Effekt. Auf U-DIADS-TL, das drei Trainingsseiten pro Manuskript bereitstellt, erreicht es im Mittel über drei Läufe 92,2\,\%, verglichen mit den besten veröffentlichten 83,0\,\%. Mit drei annotierten Seiten pro DIVA-HisDB-Manuskript erreicht es im Mittel über drei Läufe 98,7\,\%, verglichen mit veröffentlichten 97,4\,\% bei Training auf allen Seiten. Beim Transfer auf neue Sammlungen erreicht ein Center-Line-Modell aus dem Segmentation-Paradigma ohne Seiten der Zielsammlung im Mittel 93,1\,\% F-Measure. Trainiert auf je drei Seiten der übrigen sechs Sammlungen erreicht es 93,4\,\%.
+    Text Line Segmentation geht in der historischen Dokumentanalyse der Texterkennung voraus, und ihre Qualität beeinflusst die Erkennungsleistung direkt. Bei handschriftlichen historischen Manuskripten erschweren fehlende annotierte Daten und variierende Schriftstile diese Aufgabe. Diese Arbeit untersucht, welcher Faktor die Qualität der Text Line Segmentation bestimmt, wenn nur wenige annotierte Seiten verfügbar sind: die Encoder-Architektur, ihre Initialisierung oder die Line Reconstruction, die Predictions in einzelne Zeilen überführt. Sie vergleicht Convolutional und transformerbasierte Encoder mit verschiedenen Initialisierungen auf U-DIADS-TL und DIVA-HisDB in zwei Paradigmen, Semantic Segmentation mit regelbasierter Zeilenextraktion und Instance Segmentation, die jede Zeile erkennt und innerhalb ihrer Box segmentiert. Zusätzlich untersucht sie, wie viele annotierte Seiten nötig sind, um das Ergebnis des Trainings auf allen Seiten zu erreichen, und evaluiert den Transfer auf unbekannte Manuskriptsammlungen. Die Ergebnisse zeigen, dass die Qualität bei wenigen annotierten Seiten von der Initialisierung und der Line Reconstruction bestimmt wird und nicht von der Encoder-Architektur. Pretraining auf annotierten Manuskriptzeilen ist in 11 von 12 paarweisen Vergleichen besser als die ImageNet-Initialisierung, um bis zu 20,8 Prozentpunkte, während die transformerbasierten Encoder nur in 20 von 46 Paaren besser sind als ConvNeXt. Für dieselben Detektionen erhöht die Segmentierung innerhalb jeder Box die Line F-Measure auf U-DIADS-TL von 15,9\,\% auf 90,9\,\%. Im Mittel über drei Seeds übertrifft die beste Konfiguration auf U-DIADS-TL mit 92,2\,\% die besten veröffentlichten 83,0\,\% und erreicht 98,7\,\% auf DIVA-HisDB mit drei annotierten Seiten pro Manuskript, verglichen mit 99,1\,\% mit allen Seiten und den veröffentlichten 97,4\,\%. Ohne Seiten einer neuen Sammlung erreicht ein Center-Line-Modell 93,1\,\%.
 \end{kurzfassung}
 
 \begin{abstract}
-    Text line segmentation is a preprocessing step in historical document analysis that precedes text recognition, and its quality directly affects recognition performance. For handwritten ancient manuscripts, this task is more challenging due to the lack of annotated data and variability of writing styles. This thesis examines which factor determines text line segmentation quality when only a few annotated pages are available: the encoder architecture, its initialization, or the line reconstruction that turns predictions into individual lines. In detail, it compares convolutional and transformer-based encoders with different initializations on U-DIADS-TL and DIVA-HisDB. The comparison covers two paradigms, semantic segmentation followed by rule-based line extraction, and line detection followed by segmentation inside each detected line box. Additionally, it investigates how many annotated pages are needed to reach the state of the art and evaluates the transfer to unseen manuscript collections. The results show that the initialization matters more than the architecture. It changes the mean line-level F-measure by up to 22.3 percentage points, and the encoder family changes it by at most 6.2 points. Supervised pretraining on large annotated manuscript collections has the strongest effect. On U-DIADS-TL, which provides three training pages per manuscript, it achieves 92.2\% on average over three runs, compared with the best published 83.0\%. With three annotated pages per DIVA-HisDB manuscript, it achieves 98.7\% on average over three runs, compared with 97.4\% published for training on all pages. In transfer to new collections, a center-line model from the segmentation paradigm reaches a mean F-measure of 93.1\% without any page of the target collection. When trained on three pages from each of the other six collections, it reaches 93.4\%.
+    Text line segmentation precedes text recognition in historical document analysis, and its quality directly affects recognition performance. For handwritten historical manuscripts, this task is more challenging due to the lack of annotated data and variability of styles. This thesis examines which factor determines text line segmentation quality when only a few annotated pages are available: the encoder architecture, its initialization, or the line reconstruction that turns predictions into individual lines. It compares convolutional and transformer-based encoders with different initializations on U-DIADS-TL and DIVA-HisDB in two paradigms, semantic segmentation with rule-based line extraction, and instance segmentation, which detects each line and segments it inside its box. Additionally, it investigates how many annotated pages are needed to reach the result of training on all pages and evaluates the transfer to unseen manuscript collections. The results show that, with a few annotated pages, the quality is determined by the initialization and the line reconstruction, not by the encoder architecture. Pretraining on annotated manuscript lines is better than ImageNet initialization in 11 of 12 paired comparisons, by up to 20.8 percentage points, while the transformer-based encoders are better than ConvNeXt in only 20 of 46 pairs. For the same detections, the segmentation inside each box raises the line F-measure on U-DIADS-TL from 15.9\% to 90.9\%. Over three seeds, the best configuration outperforms the best published 83.0\% on U-DIADS-TL with 92.2\% and reaches 98.7\% on DIVA-HisDB with three annotated pages per manuscript, compared with 99.1\% with all pages and the published 97.4\%. Without any page of a new collection, a center-line model reaches 93.1\%.
 \end{abstract}
 
 % Select the language of the thesis, e.g., english or naustrian.
@@ -198,27 +201,25 @@
 % Declare the use of AI tools as mentioned in the statement of originality.
 % Use either the English aitools or the German kitools.
 \begin{aitools}
-    The following AI tools were used during the thesis completion process:
+    The following AI tools were used during the work on this thesis. All outputs were checked by the author before they were used.
 
     \begin{itemize}
-    	\item \textbf{ChatGPT (GPT-4, GPT-5)} (OpenAI): code generation, syntax checking, and grammar checking of the thesis text.
-        \item \textbf{Claude Code} (Anthropic): code generation, syntax checking, and grammar checking of the thesis text.
-        \item \textbf{Grammarly}: spelling and grammar checking.
+        \item \textbf{ChatGPT} (OpenAI, GPT-5 and GPT-6 models): search of relevant literature and code generation for the models and the training pipelines.
+        \item \textbf{Claude Code} (Anthropic, Claude Opus models): code generation for the evaluation and for the LaTeX figures and tables, general LaTeX formatting, and language, spelling, and grammar correction across all chapters of the thesis.
     \end{itemize}
 
     The research questions, the experimental design, and the interpretation of the results are the author's own work, and all numbers reported in this thesis are taken from the author's experiment logs.
 \end{aitools}
 
 \begin{kitools}
-    Folgende KI-Werkzeuge wurden bei der Erstellung der Arbeit verwendet:
+    Folgende KI-Werkzeuge wurden bei der Arbeit an dieser Diplomarbeit verwendet. Alle Ausgaben wurden vom Autor geprüft, bevor sie verwendet wurden.
 
     \begin{itemize}
-        \item \textbf{ChatGPT (GPT-4, GPT-5)} (OpenAI): Codegenerierung, Syntaxprüfung und Grammatikprüfung des Textes.
-        \item \textbf{Claude Code} (Anthropic): Codegenerierung, Syntaxprüfung und Grammatikprüfung des Textes.
-        \item \textbf{Grammarly}: Rechtschreib- und Grammatikprüfung.
+        \item \textbf{ChatGPT} (OpenAI, Modelle GPT-5 und GPT-6): Suche nach relevanter Literatur und Codegenerierung für die Modelle und die Trainingspipelines.
+        \item \textbf{Claude Code} (Anthropic, Claude-Opus-Modelle): Codegenerierung für die Evaluierung und für die Abbildungen und Tabellen in LaTeX, allgemeine Formatierung in LaTeX sowie Sprach-, Rechtschreib- und Grammatikkorrektur in allen Kapiteln der Arbeit.
     \end{itemize}
 
-    Die Forschungsfragen, das experimentelle Design und die Interpretation der Ergebnisse stammen vom Autor; alle berichteten Zahlen stammen aus den Experimentprotokollen des Autors.
+    Die Forschungsfragen, das experimentelle Design und die Interpretation der Ergebnisse stammen vom Autor, und alle berichteten Zahlen stammen aus den Experimentprotokollen des Autors.
 \end{kitools}
 
 % Use an optional list of figures.

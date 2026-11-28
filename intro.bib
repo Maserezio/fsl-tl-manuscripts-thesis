@@ -42,15 +42,18 @@
   doi           = {10.1109/ICPR48806.2021.9412571}
 }
 
-@misc{fsl,
-  author        = {Parnami, Archit and Lee, Minwoo},
-  title         = {Learning from Few Examples: A Summary of Approaches to Few-Shot Learning},
-  howpublished  = {arXiv preprint arXiv:2203.04291},
-  year          = 2022,
-  eprint        = {2203.04291},
-  archiveprefix = {arXiv},
-  url           = {https://arxiv.org/abs/2203.04291}
+@article{wang2020generalizing,
+  author        = {Wang, Yaqing and Yao, Quanming and Kwok, James T. and Ni, Lionel M.},
+  title         = {Generalizing from a Few Examples: A Survey on Few-Shot Learning},
+  journal       = {ACM Computing Surveys},
+  year          = 2020,
+  volume        = 53,
+  number        = 3,
+  pages         = {1--34},
+  doi           = {10.1145/3386252},
+  url           = {https://doi.org/10.1145/3386252}
 }
+
 
 @inproceedings{finn2017modelagnosticmetalearningfastadaptation,
   author        = {Finn, Chelsea and Abbeel, Pieter and Levine, Sergey},
@@ -126,6 +129,14 @@
   doi           = {10.1007/s11042-022-13709-y}
 }
 
+@inproceedings{loshchilov2019decoupled,
+  author        = {Loshchilov, Ilya and Hutter, Frank},
+  title         = {Decoupled Weight Decay Regularization},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = 2019,
+  url           = {https://openreview.net/forum?id=Bkg6RiCqY7}
+}
+
 @inproceedings{dosovitskiy2021imageworth16x16words,
   author        = {Dosovitskiy, Alexey and Beyer, Lucas and Kolesnikov, Alexander and Weissenborn, Dirk and Zhai, Xiaohua and Unterthiner, Thomas and Dehghani, Mostafa and Minderer, Matthias and Heigold, Georg and Gelly, Sylvain and Uszkoreit, Jakob and Houlsby, Neil},
   title         = {An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale},
@@ -165,14 +176,12 @@
   url           = {https://openreview.net/forum?id=a68SUt6zFt}
 }
 
-@misc{dinov3,
+@article{dinov3,
   author        = {Sim{\'e}oni, Oriane and Vo, Huy V. and Seitzer, Maximilian and Baldassarre, Federico and Oquab, Maxime and Jose, Cijo and Khalidov, Vasil and Szafraniec, Marc and Yi, Seungeun and Ramamonjisoa, Micha{\"e}l and Massa, Francisco and Haziza, Daniel and Wehrstedt, Luca and Wang, Jianyuan and Darcet, Timoth{\'e}e and Moutakanni, Th{\'e}o and Sentana, Leonel and Roberts, Claire and Vedaldi, Andrea and Tolan, Jamie and Brandt, John and Couprie, Camille and Mairal, Julien and J{\'e}gou, Herv{\'e} and Labatut, Patrick and Bojanowski, Piotr},
   title         = {{DINOv3}},
-  howpublished  = {arXiv preprint arXiv:2508.10104},
-  year          = 2025,
-  eprint        = {2508.10104},
-  archiveprefix = {arXiv},
-  url           = {https://arxiv.org/abs/2508.10104}
+  journal       = {Transactions on Machine Learning Research},
+  year          = 2026,
+  url           = {https://openreview.net/forum?id=2NlGyqNjns}
 }
 
 @article{denardin2025indomain,
@@ -225,7 +234,6 @@
   publisher     = {IEEE},
   author        = {De Nardin, Axel and Zottin, Silvia and Paier, Matteo and Foresti, Gian Luca and Colombi, Emanuela and Piciarelli, Claudio},
   year          = 2023,
-  month         = jan,
   pages         = {3669--3677}
 }
 
@@ -263,6 +271,7 @@
   author        = {Boillet, M{\'e}lodie and Kermorvant, Christopher and Paquet, Thierry},
   title         = {Multiple Document Datasets Pre-training Improves Text Line Detection With Deep Neural Networks},
   booktitle     = {2020 25th International Conference on Pattern Recognition (ICPR)},
+  publisher     = {IEEE},
   pages         = {2134--2141},
   year          = 2021,
   doi           = {10.1109/ICPR48806.2021.9412447}
@@ -289,19 +298,10 @@
   doi           = {10.1007/s10032-023-00438-7}
 }
 
-@article{sathik2021,
-  author  = {Sathik, M. Mohamed and Ratheash, R. Spurgen},
-  title   = {Text Line Segmentation in Tamil Language Palm Leaf Manuscripts -- A Novel Approach},
-  journal = {Tianjin Daxue Xuebao (Ziran Kexue yu Gongcheng Jishu Ban) / Journal of Tianjin University Science and Technology},
-  volume  = {54},
-  number  = {4},
-  year    = {2021},
-  doi     = {10.17605/OSF.IO/8DWSQ}
-}
-
 @inproceedings{nguyen2022effective,
   author        = {Nguyen, Tien-Nam and Burie, Jean-Christophe and Le, Thi-Lan and Schweyer, Anne-Valérie},
   booktitle     = {2022 26th International Conference on Pattern Recognition (ICPR)},
+  publisher     = {IEEE},
   title         = {An effective method for text line segmentation in historical document images},
   year          = 2022,
   pages         = {1593--1599},
@@ -380,23 +380,13 @@
 }
 
 @inproceedings{wodlinger2021baseline,
-  author        = {Wodlinger, Matthias and Sablatnig, Robert},
+  author        = {W{\"o}dlinger, Matthias and Sablatnig, Robert},
   title         = {Text Baseline Recognition Using a Recurrent Convolutional Neural Network},
   booktitle     = {2020 25th International Conference on Pattern Recognition (ICPR)},
   pages         = {4673--4679},
   year          = 2021,
   publisher     = {IEEE},
   doi           = {10.1109/ICPR48806.2021.9412624}
-}
-
-@inproceedings{woo2023convnextv2,
-  author        = {Woo, Sanghyun and Debnath, Shoubhik and Hu, Ronghang and Chen, Xinlei and Liu, Zhuang and Kweon, In So and Xie, Saining},
-  title         = {{ConvNeXt V2}: Co-designing and Scaling {ConvNets} with Masked Autoencoders},
-  booktitle     = {2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
-  pages         = {16133--16142},
-  year          = 2023,
-  publisher     = {IEEE},
-  doi           = {10.1109/CVPR52729.2023.01548}
 }
 
 @inproceedings{diva_tool,
@@ -408,6 +398,18 @@
   year          = 2017,
   publisher     = {IEEE},
   doi           = {10.1109/ICDAR.2017.311}
+}
+
+% REVIEW 11-26: requested by the DIVA Line Segmentation Evaluator (author); pages and DOI checked on Crossref
+@inproceedings{alberti2019linesegmentaton,
+  author        = {Alberti, Michele and V{\"o}gtlin, Lars and Pondenkandath, Vinaychandran and Seuret, Mathias and Ingold, Rolf and Liwicki, Marcus},
+  title         = {Labeling, Cutting, Grouping: An Efficient Text Line Segmentation Method for Medieval Manuscripts},
+  booktitle     = {2019 15th IAPR International Conference on Document Analysis and Recognition (ICDAR)},
+  address       = {Sydney, Australia},
+  pages         = {1200--1206},
+  year          = 2019,
+  publisher     = {IEEE},
+  doi           = {10.1109/ICDAR.2019.00194}
 }
 
 @article{gruning2019arunet,
@@ -447,7 +449,6 @@
   title         = {{U-Net}: Convolutional Networks for Biomedical Image Segmentation},
   booktitle     = {Medical Image Computing and Computer-Assisted Intervention -- MICCAI 2015},
   series        = {Lecture Notes in Computer Science},
-  volume        = 9351,
   pages         = {234--241},
   year          = 2015,
   publisher     = {Springer International Publishing},
@@ -503,7 +504,6 @@
   title         = {{RASAM} -- A Dataset for the Recognition and Analysis of Scripts in {Arabic} {Maghrebi}},
   booktitle     = {Document Analysis and Recognition -- {ICDAR} 2021 Workshops},
   series        = {Lecture Notes in Computer Science},
-  volume        = 12916,
   year          = 2021,
   pages         = {265--281},
   publisher     = {Springer},
@@ -565,7 +565,6 @@
   title         = {Robust text line detection in historical documents: learning and evaluation methods},
   journal       = {International Journal on Document Analysis and Recognition (IJDAR)},
   year          = 2022,
-  month         = jun,
   day           = {01},
   volume        = 25,
   number        = 2,
@@ -654,7 +653,6 @@
   title         = {Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation},
   booktitle     = {Computer Vision -- ECCV 2018},
   series        = {Lecture Notes in Computer Science},
-  volume        = 11211,
   pages         = {833--851},
   year          = {2018},
   publisher     = {Springer International Publishing},
@@ -720,6 +718,7 @@
   title         = {Robust Fine-Tuning of Zero-Shot Models},
   author        = {Wortsman, Mitchell and Ilharco, Gabriel and Kim, Jong Wook and Li, Mike and Kornblith, Simon and Roelofs, Rebecca and Gontijo Lopes, Raphael and Hajishirzi, Hannaneh and Farhadi, Ali and Namkoong, Hongseok and Schmidt, Ludwig},
   booktitle     = {2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  publisher     = {IEEE},
   pages         = {7949--7961},
   year          = 2022,
   doi           = {10.1109/CVPR52688.2022.00780}
@@ -876,4 +875,14 @@
   year          = 2021,
   publisher     = {IEEE},
   doi           = {10.1109/ICCV48922.2021.00951}
+}
+
+@inproceedings{simistira2017icdar,
+  author        = {Simistira, Fotini and Bouillon, Manuel and Seuret, Mathias and W{\"u}rsch, Marcel and Alberti, Michele and Ingold, Rolf and Liwicki, Marcus},
+  title         = {{ICDAR2017} Competition on Layout Analysis for Challenging Medieval Manuscripts},
+  booktitle     = {2017 14th IAPR International Conference on Document Analysis and Recognition (ICDAR)},
+  pages         = {1361--1370},
+  year          = 2017,
+  publisher     = {IEEE},
+  doi           = {10.1109/ICDAR.2017.223}
 }
